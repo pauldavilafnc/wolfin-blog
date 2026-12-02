@@ -1,0 +1,20 @@
+{# Cartão de artigo. Variáveis: a, grande (opcional) #}
+<article class="cartao{% if grande %} cartao-grande{% endif %}" style="--cor:{{ a.categoria.cor }}"
+  data-cat="{{ a.categoria.slug }}" data-slug="{{ a.slug }}"
+  data-busca="{{ (a.titulo ~ ' ' ~ a.resumo ~ ' ' ~ a.categoria.nome ~ ' ' ~ a.tags|join(' '))|lower }}">
+  <a class="cartao-link" href="{{ a.url }}">
+    <div class="cartao-img">
+      <img src="{{ imagem(a) }}" alt="{{ a.capa_alt }}" loading="{% if grande %}eager{% else %}lazy{% endif %}" decoding="async" width="1600" height="900">
+      <span class="chip chip-cat">{{ icone(a.categoria.icone) }}{{ a.categoria.nome }}</span>
+    </div>
+    <div class="cartao-txt">
+      <h3>{{ a.titulo }}</h3>
+      <p>{{ a.resumo }}</p>
+      <div class="meta">
+        <span>{{ icone('calendario') }}<time datetime="{{ a.data.isoformat() }}">{{ a.data_txt }}</time></span>
+        <span>{{ icone('relogio') }}{{ a.leitura }} min</span>
+        <span class="selo selo-{{ a.tipo_slug }}">{{ a.tipo.curto }}</span>
+      </div>
+    </div>
+  </a>
+</article>

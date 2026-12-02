@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="{{ site.idioma }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{% set titulo_pagina %}{% block titulo %}{{ site.titulo }} — {{ site.slogan }}{% endblock %}{% endset %}
+{% set descricao %}{% block descricao %}{{ site.descricao }}{% endblock %}{% endset %}
+<title>{{ titulo_pagina|trim }}</title>
+<meta name="description" content="{{ descricao|trim }}">
+<meta name="theme-color" content="#030B22">
+<meta name="color-scheme" content="dark">
+{% if canonico %}<link rel="canonical" href="{{ canonico }}">{% endif %}
+<meta property="og:site_name" content="{{ site.titulo }}">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="{{ titulo_pagina|trim }}">
+<meta property="og:description" content="{{ descricao|trim }}">
+{% if canonico %}<meta property="og:url" content="{{ canonico }}">{% endif %}
+{% block og %}
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{ site.url_completa }}/assets/img/og-padrao.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+{% endblock %}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ site.base }}/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="{{ site.base }}/assets/img/favicon-48.png">
+<link rel="apple-touch-icon" href="{{ site.base }}/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="{{ site.titulo }} (RSS)" href="{{ site.base }}/feed.xml">
+<link rel="alternate" type="application/feed+json" title="{{ site.titulo }} (JSON)" href="{{ site.base }}/feed.json">
+<link rel="stylesheet" href="{{ site.base }}/assets/css/site.css?v={{ v_css }}">
+{% block cabeca %}{% endblock %}
+</head>
+<body class="p-{{ pagina }}" data-base="{{ site.base }}">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="fundo" aria-hidden="true"><span class="orbe o1"></span><span class="orbe o2"></span><span class="orbe o3"></span></div>
+
+<header class="topo" id="topo">
+  <div class="topo-in vidro">
+    <a class="marca" href="{{ site.base }}/" aria-label="{{ site.titulo }} — início">
+      <img src="{{ site.base }}/assets/img/logo-128.webp" width="36" height="36" alt="">
+      <span class="marca-txt"><b>Wolfin</b><small>Insights</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="{{ site.base }}/" {% if pagina == 'inicio' %}aria-current="page"{% endif %}>Início</a>
+      <a href="{{ site.base }}/#categorias">Categorias</a>
+      <a href="{{ site.base }}/sobre/" {% if pagina == 'sobre' %}aria-current="page"{% endif %}>Sobre</a>
+      <a class="nav-app" href="{{ site.app_url }}" rel="noopener">{{ icone('app') }}App Wolfin</a>
+    </nav>
+    <div class="topo-acoes">
+      <a class="btn-ico" href="{{ site.base }}/#busca" aria-label="Buscar artigos" data-abrir-busca>{{ icone('busca') }}</a>
+      <button class="btn-ico so-celular" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta" data-menu>{{ icone('menu') }}</button>
+    </div>
+  </div>
+  <div class="gaveta vidro" id="gaveta" hidden>
+    <p class="gaveta-rot">Categorias</p>
+    <ul>
+    {% for c in site.categorias %}
+      <li><a href="{{ site.base }}/categoria/{{ c.slug }}/" style="--cor:{{ c.cor }}"><span class="cat-ico">{{ icone(c.icone) }}</span>{{ c.nome }}</a></li>
+    {% endfor %}
+    </ul>
+    <div class="gaveta-rodape">
+      <a href="{{ site.base }}/sobre/">Sobre e política editorial</a>
+      <a href="{{ site.app_url }}" rel="noopener">{{ icone('app') }} Abrir o app Wolfin</a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+{% block conteudo %}{% endblock %}
+</main>
+
+<footer class="rodape">
+  <div class="rodape-in">
+    <div class="rodape-marca">
+      <img src="{{ site.base }}/assets/img/logo-128.webp" width="44" height="44" alt="" loading="lazy">
+      <div><b>{{ site.titulo }}</b><span>{{ site.slogan }}</span></div>
+    </div>
+    <nav class="rodape-links" aria-label="Rodapé">
+      {% for c in site.categorias %}<a href="{{ site.base }}/categoria/{{ c.slug }}/">{{ c.nome }}</a>{% endfor %}
+    </nav>
+    <div class="rodape-links rodape-links2">
+      <a href="{{ site.base }}/sobre/">Sobre</a>
+      <a href="{{ site.base }}/feed.xml">{{ icone('rss') }} RSS</a>
+      <a href="{{ site.app_url }}" rel="noopener">App Wolfin</a>
+    </div>
+    <p class="aviso-legal">Conteúdo educativo. Não é recomendação de investimento nem substitui orientação profissional individual.</p>
+    <p class="copy">© {{ ano }} {{ site.titulo }} · Uma iniciativa Wolfin</p>
+  </div>
+</footer>
+<script src="{{ site.base }}/assets/js/site.js?v={{ v_js }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

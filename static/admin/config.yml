@@ -1,0 +1,118 @@
+# Painel do Wolfin Insights (Sveltia CMS, compatível com Decap CMS)
+# Login: botão "Sign In with Token" + token do GitHub (veja docs/PUBLICAR.md).
+# Nenhuma senha ou token fica salvo neste arquivo.
+
+backend:
+  name: github
+  repo: pauldavilafnc/wolfin-blog
+  branch: main
+  commit_messages:
+    create: "Novo: {{collection}} “{{slug}}”"
+    update: "Atualiza: {{collection}} “{{slug}}”"
+    delete: "Remove: {{collection}} “{{slug}}”"
+    uploadMedia: "Envia imagem {{path}}"
+    deleteMedia: "Remove imagem {{path}}"
+
+site_url: https://pauldavilafnc.github.io/wolfin-blog/
+display_url: https://pauldavilafnc.github.io/wolfin-blog/
+logo_url: https://pauldavilafnc.github.io/wolfin-blog/assets/img/logo-192.png
+
+# Imagens enviadas pelo painel: salvas em static/img/uploads e convertidas para WebP (mais leves)
+media_folder: static/img/uploads
+public_folder: /img/uploads
+media_libraries:
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 82
+        width: 1600
+        height: 1600
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: artigos
+    label: Artigos
+    label_singular: Artigo
+    description: >-
+      Artigos do portal. Marque "Rascunho" para salvar sem publicar.
+      Com data no futuro, o artigo entra no ar sozinho nesse horário (até ~1 hora depois).
+    folder: content/artigos
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    identifier_field: titulo
+    slug: "{{titulo}}"
+    slug_length: 70
+    summary: "{{titulo}}"
+    sortable_fields: [data, titulo, categoria]
+    view_filters:
+      - { label: "Rascunhos", field: rascunho, pattern: true }
+      - { label: "Destaques", field: destaque, pattern: true }
+    fields:
+      - { name: titulo, label: "Título", widget: string, hint: "Claro e direto. Ideal: até 70 caracteres." }
+      - { name: resumo, label: "Resumo", widget: text, hint: "Uma ou duas frases. Aparece nos cartões, no Google e no WhatsApp." }
+      - name: categoria
+        label: "Categoria"
+        widget: select
+        options:
+          - { label: "Finanças pessoais", value: financas-pessoais }
+          - { label: "Mente e dinheiro", value: mente-e-dinheiro }
+          - { label: "Neurociência e comportamento", value: neurociencia-e-comportamento }
+          - { label: "Economia brasileira", value: economia-brasileira }
+          - { label: "Economia mundial", value: economia-mundial }
+          - { label: "Guias práticos", value: guias-praticos }
+      - name: tipo
+        label: "Tipo de conteúdo"
+        widget: select
+        default: pratica
+        hint: "Evidência científica e Dados oficiais exigem pelo menos uma referência."
+        options:
+          - { label: "Baseado em evidências científicas", value: ciencia }
+          - { label: "Baseado em dados oficiais", value: dados }
+          - { label: "Guia prático", value: pratica }
+          - { label: "Opinião", value: opiniao }
+      - { name: data, label: "Data de publicação", widget: datetime, hint: "Horário de Brasília. Data no futuro = publicação agendada." }
+      - { name: autor, label: "Autoria", widget: string, default: "Paul D'Ávila" }
+      - { name: capa, label: "Imagem de capa", widget: image, required: false, hint: "Formato paisagem (16:9). Se ficar vazio, usamos a capa padrão da categoria." }
+      - { name: capa_alt, label: "Descrição da capa", widget: string, required: false, hint: "Descreva a imagem para quem usa leitor de tela." }
+      - { name: destaque, label: "Destacar na página inicial", widget: boolean, default: false }
+      - { name: rascunho, label: "Rascunho (não publicar ainda)", widget: boolean, default: true }
+      - { name: assistido_por_ia, label: "Teve apoio de IA na pesquisa ou no texto", widget: boolean, default: false, hint: "Se marcado, o artigo mostra um aviso de transparência." }
+      - { name: tags, label: "Palavras-chave", widget: list, required: false, hint: "Ajudam na busca. Separe por vírgula." }
+      - name: referencias
+        label: "Referências"
+        label_singular: "Referência"
+        widget: list
+        required: false
+        summary: "{{fields.titulo}}"
+        fields:
+          - { name: titulo, label: "Título da fonte", widget: string }
+          - { name: autores, label: "Autores ou instituição", widget: string, required: false }
+          - { name: fonte, label: "Onde foi publicado", widget: string, required: false, hint: "Ex.: revista, órgão, site oficial." }
+          - { name: ano, label: "Ano", widget: string, required: false }
+          - { name: url, label: "Link", widget: string, required: false, hint: "Começando com https://" }
+      - { name: atualizado_em, label: "Atualizado em (opcional)", widget: datetime, required: false, hint: "Preencha quando corrigir ou atualizar um artigo já publicado." }
+      - name: body
+        label: "Texto"
+        widget: markdown
+        hint: >-
+          Use títulos (H2/H3) para organizar. Caixas especiais: comece uma citação com
+          [!EVIDENCIA], [!DADOS], [!HIPOTESE], [!OPINIAO], [!DICA] ou [!ATENCAO] seguido de um título opcional.
+          Ex.: "> [!DICA] Automatize sua reserva".
+
+  - name: paginas
+    label: Páginas
+    files:
+      - name: sobre
+        label: "Sobre e política editorial"
+        file: content/paginas/sobre.md
+        fields:
+          - { name: titulo, label: "Título", widget: string }
+          - { name: resumo, label: "Resumo", widget: text, required: false }
+          - { name: body, label: "Texto", widget: markdown }

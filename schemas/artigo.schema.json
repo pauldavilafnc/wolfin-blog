@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pauldavilafnc.github.io/wolfin-blog/schemas/artigo.schema.json",
+  "title": "Cabeçalho de artigo do Wolfin Insights",
+  "description": "Campos aceitos no cabeçalho YAML de content/artigos/*.md. O build.py faz a validação oficial.",
+  "type": "object",
+  "required": ["titulo", "resumo", "data", "categoria"],
+  "properties": {
+    "titulo": {"type": "string", "minLength": 5},
+    "resumo": {"type": "string", "minLength": 20},
+    "data": {"type": "string", "description": "ISO 8601. Sem fuso = horário de Brasília. Futuro = agendado."},
+    "categoria": {"enum": ["financas-pessoais", "mente-e-dinheiro", "neurociencia-e-comportamento", "economia-brasileira", "economia-mundial", "guias-praticos"]},
+    "tipo": {"enum": ["ciencia", "dados", "pratica", "opiniao"], "default": "pratica"},
+    "autor": {"type": "string"},
+    "capa": {"type": "string", "description": "Caminho como /img/uploads/arquivo.webp ou vazio"},
+    "capa_alt": {"type": "string"},
+    "destaque": {"type": "boolean", "default": false},
+    "rascunho": {"type": "boolean", "default": false},
+    "assistido_por_ia": {"type": "boolean", "default": false},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "atualizado_em": {"type": "string"},
+    "referencias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["titulo"],
+        "properties": {
+          "titulo": {"type": "string"},
+          "autores": {"type": "string"},
+          "fonte": {"type": "string"},
+          "ano": {"type": "string"},
+          "url": {"type": "string", "pattern": "^https?://"}
+        }
+      }
+    }
+  },
+  "allOf": [{
+    "if": {"properties": {"tipo": {"enum": ["ciencia", "dados"]}, "rascunho": {"const": false}}, "required": ["tipo"]},
+    "then": {"properties": {"referencias": {"minItems": 1}}, "required": ["referencias"]}
+  }]
+}

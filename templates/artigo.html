@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block titulo %}{{ a.titulo }} — {{ site.titulo }}{% endblock %}
+{% block descricao %}{{ a.resumo }}{% endblock %}
+{% block og %}
+<meta property="og:type" content="article">
+<meta property="og:image" content="{{ imagem(a, true) }}">
+<meta property="article:published_time" content="{{ a.data.isoformat() }}">
+{% if a.atualizado %}<meta property="article:modified_time" content="{{ a.atualizado.isoformat() }}">{% endif %}
+<meta property="article:section" content="{{ a.categoria.nome }}">
+{% endblock %}
+{% block cabeca %}
+<script type="application/ld+json">{{ json_ld|safe }}</script>
+{% endblock %}
+{% block conteudo %}
+<div class="progresso" aria-hidden="true"><span id="barra"></span></div>
+<article class="artigo" style="--cor:{{ a.categoria.cor }}">
+  <header class="artigo-cab">
+    <nav class="trilha" aria-label="Você está em">
+      <a href="{{ site.base }}/">Início</a><span>/</span>
+      <a href="{{ site.base }}/categoria/{{ a.categoria.slug }}/">{{ a.categoria.nome }}</a>
+    </nav>
+    <div class="artigo-chips">
+      <a class="chip chip-cat" href="{{ site.base }}/categoria/{{ a.categoria.slug }}/">{{ icone(a.categoria.icone) }}{{ a.categoria.nome }}</a>
+      <span class="selo selo-{{ a.tipo_slug }}">{{ a.tipo.nome }}</span>
+    </div>
+    <h1>{{ a.titulo }}</h1>
+    <p class="artigo-resumo">{{ a.resumo }}</p>
+    <div class="artigo-meta">
+      <span class="autor"><img src="{{ site.base }}/assets/img/logo-64.png" width="28" height="28" alt="">Por <b>{{ a.autor }}</b></span>
+      <span>{{ icone('calendario') }}<time datetime="{{ a.data.isoformat() }}">{{ a.data_txt }}</time></span>
+      <span>{{ icone('relogio') }}{{ a.leitura }} min de leitura</span>
+      {% if a.atualizado %}<span class="atualizado">Atualizado em {{ a.atualizado_txt }}</span>{% endif %}
+    </div>
+  </header>
+
+  <figure class="artigo-capa">
+    <img src="{{ imagem(a) }}" alt="{{ a.capa_alt }}" width="1600" height="900" fetchpriority="high" decoding="async">
+  </figure>
+
+  <div class="artigo-grade">
+    {% if a.toc %}
+    <aside class="indice">
+      <details class="vidro" open>
+        <summary>{{ icone('lista') }}Neste artigo</summary>
+        <ol>
+        {% for t in a.toc %}
+          <li><a href="#{{ t.id }}">{{ t.nome }}</a>
+          {% if t.sub %}<ol>{% for s in t.sub %}<li><a href="#{{ s.id }}">{{ s.nome }}</a></li>{% endfor %}</ol>{% endif %}
+          </li>
+        {% endfor %}
+        </ol>
+      </details>
+    </aside>
+    {% endif %}
+
+    <div class="artigo-corpo">
+      <div class="prosa">
+        {{ a.corpo|safe }}
+      </div>
+
+      {% if a.referencias %}
+      <section class="referencias vidro" aria-labelledby="t-refs">
+        <h2 id="t-refs">{{ icone('livro') }}Referências</h2>
+        <ol>
+        {% for r in a.referencias %}
+          <li>
+            {% if r.autores %}<span class="ref-aut">{{ r.autores }}{% if r.ano %} ({{ r.ano }}){% endif %}.</span>{% elif r.ano %}<span class="ref-aut">({{ r.ano }})</span>{% endif %}
+            {% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener noreferrer">{{ r.titulo }}</a>{% else %}<span>{{ r.titulo }}</span>{% endif %}{% if r.fonte %}. <em>{{ r.fonte }}</em>{% endif %}.
+          </li>
+        {% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+
+      <aside class="nota-editorial">
+        {{ icone('escudo') }}
+        <p>Conteúdo educativo, sem recomendação de investimento. Separamos o que é evidência científica do que é opinião ou hipótese.
+        {% if a.assistido_por_ia %}<br><strong>Transparência:</strong> este texto teve apoio de inteligência artificial na pesquisa ou no rascunho e foi revisado por uma pessoa antes de publicar.{% endif %}
+        <a href="{{ site.base }}/sobre/">Conheça nossa política editorial</a>.</p>
+      </aside>
+
+      <div class="compartilhar" aria-label="Compartilhar">
+        <span>Compartilhar</span>
+        <a class="btn-ico" href="https://wa.me/?text={{ (a.titulo ~ ' ' ~ site.url ~ a.url)|urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no WhatsApp">{{ icone('whatsapp') }}</a>
+        <button class="btn-ico" type="button" data-copiar="{{ site.url ~ a.url }}" aria-label="Copiar link">{{ icone('link') }}</button>
+        <button class="btn-ico" type="button" data-partilhar data-titulo="{{ a.titulo }}" data-url="{{ site.url ~ a.url }}" aria-label="Mais opções de compartilhamento" hidden>{{ icone('compartilhar') }}</button>
+      </div>
+    </div>
+  </div>
+</article>
+
+{% if relacionados %}
+<section class="secao" aria-labelledby="t-rel">
+  <div class="secao-cab"><h2 id="t-rel">Continue lendo</h2></div>
+  <div class="grade">
+    {% for a in relacionados %}{% with grande = false %}{% include "partes/cartao.html" %}{% endwith %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+<div class="aviso-copia" id="aviso" role="status" hidden>Link copiado</div>
+{% endblock %}

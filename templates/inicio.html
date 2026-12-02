@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block cabeca %}
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"WebSite","name":site.titulo,"url":site.url_completa ~ "/","inLanguage":site.idioma,"description":site.descricao}|json|safe }}</script>
+{% endblock %}
+{% block conteudo %}
+<section class="heroi">
+  <div class="heroi-txt">
+    <p class="sobretitulo"><span class="ponto"></span>Educação financeira · Neurociência · Comportamento</p>
+    <h1><span>Entenda sua mente.</span> <span class="grad">Domine seu dinheiro.</span></h1>
+    <p class="heroi-desc">Artigos claros e verificados para quem trabalha, quer organizar as finanças e entender por que a gente decide o que decide com o dinheiro.</p>
+    <div class="heroi-btns">
+      <a class="btn btn-pri" href="#destaques">Ler destaques {{ icone('seta') }}</a>
+      <a class="btn btn-vid" href="#categorias">Explorar categorias</a>
+    </div>
+    <ul class="heroi-selos" aria-label="Nossos compromissos">
+      <li>{{ icone('escudo') }}Fontes verificáveis</li>
+      <li>{{ icone('livro') }}Ciência separada de opinião</li>
+    </ul>
+  </div>
+  <div class="heroi-arte" aria-hidden="true">
+    <div class="heroi-aro"></div>
+    <img class="heroi-mascote" src="{{ site.base }}/assets/img/mascote.webp" width="340" height="846" alt="" fetchpriority="high">
+    <div class="flutua f1 vidro">{{ icone('mente') }}<span>Mente</span></div>
+    <div class="flutua f2 vidro">{{ icone('carteira') }}<span>Dinheiro</span></div>
+  </div>
+</section>
+
+<section class="secao" id="destaques" aria-labelledby="t-dest">
+  <div class="secao-cab"><h2 id="t-dest">Em destaque</h2></div>
+  {% if destaques %}
+  <div class="destaques{% if destaques|length == 1 %} so-um{% endif %}">
+    {% for a in destaques %}{% with grande = loop.first %}{% include "partes/cartao.html" %}{% endwith %}{% endfor %}
+  </div>
+  {% else %}
+    {% include "partes/vazio.html" %}
+  {% endif %}
+</section>
+
+<section class="secao" id="categorias" aria-labelledby="t-cat">
+  <div class="secao-cab"><h2 id="t-cat">Categorias</h2><p>Escolha um caminho para começar.</p></div>
+  <div class="grade-cat">
+  {% for c in site.categorias %}
+    <a class="cat vidro" href="{{ site.base }}/categoria/{{ c.slug }}/" style="--cor:{{ c.cor }}">
+      <span class="cat-ico">{{ icone(c.icone) }}</span>
+      <span class="cat-txt"><b>{{ c.nome }}</b><small>{{ c.descricao }}</small></span>
+      <span class="cat-n">{{ contagem[c.slug] }} {{ 'artigo' if contagem[c.slug] == 1 else 'artigos' }}</span>
+    </a>
+  {% endfor %}
+  </div>
+</section>
+
+<section class="secao" id="busca" aria-labelledby="t-rec">
+  <div class="secao-cab"><h2 id="t-rec">Todos os artigos</h2></div>
+  <div class="filtros vidro" role="search">
+    <label class="campo-busca">
+      {{ icone('busca') }}
+      <span class="sr">Buscar artigos</span>
+      <input type="search" id="q" placeholder="Buscar por tema, palavra ou dúvida…" autocomplete="off" enterkeyhint="search">
+    </label>
+    <div class="chips" role="group" aria-label="Filtrar por categoria">
+      <button type="button" class="chip-f" aria-pressed="true" data-f="">Todas</button>
+      {% for c in site.categorias %}<button type="button" class="chip-f" aria-pressed="false" data-f="{{ c.slug }}" style="--cor:{{ c.cor }}">{{ c.nome }}</button>{% endfor %}
+    </div>
+  </div>
+  <p class="resultado" id="resultado" aria-live="polite"></p>
+  <div class="grade" id="lista">
+    {% for a in todos %}{% with grande = false %}{% include "partes/cartao.html" %}{% endwith %}{% endfor %}
+  </div>
+  <div id="sem-res" hidden>
+    {% with titulo_vazio = 'Nada encontrado', texto_vazio = 'Tente outra palavra ou escolha outra categoria.' %}{% include "partes/vazio.html" %}{% endwith %}
+  </div>
+</section>
+
+<section class="secao">
+  <div class="faixa-app vidro">
+    <img src="{{ site.base }}/assets/img/mascote-busto.webp" width="120" height="126" alt="" loading="lazy">
+    <div>
+      <h2>Coloque em prática no Wolfin</h2>
+      <p>O app gratuito de controle financeiro pessoal que acompanha este portal.</p>
+    </div>
+    <a class="btn btn-pri" href="{{ site.app_url }}" rel="noopener">Abrir o app {{ icone('seta') }}</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Página não encontrada — {{ site.titulo }}{% endblock %}
+{% block cabeca %}<meta name="robots" content="noindex">{% endblock %}
+{% block conteudo %}
+<section class="erro">
+  <img src="{{ site.base }}/assets/img/mascote.webp" width="170" height="423" alt="Wolfin, o mascote lobo">
+  <div class="erro-txt vidro">
+    <p class="erro-cod">404</p>
+    <h1>Essa trilha não leva a lugar nenhum</h1>
+    <p>A página que você procurou não existe ou mudou de endereço.</p>
+    <a class="btn btn-pri" href="{{ site.base }}/">Voltar ao início {{ icone('seta') }}</a>
+  </div>
+</section>
+{% endblock %}

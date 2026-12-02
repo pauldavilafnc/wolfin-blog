@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}{{ cat.nome }} — {{ site.titulo }}{% endblock %}
+{% block descricao %}{{ cat.descricao }}{% endblock %}
+{% block conteudo %}
+<section class="cab-pagina" style="--cor:{{ cat.cor }}">
+  <nav class="trilha" aria-label="Você está em"><a href="{{ site.base }}/">Início</a><span>/</span><span>Categorias</span></nav>
+  <div class="cab-cat">
+    <span class="cat-ico grande">{{ icone(cat.icone) }}</span>
+    <div>
+      <h1>{{ cat.nome }}</h1>
+      <p>{{ cat.descricao }}</p>
+    </div>
+  </div>
+  <div class="chips rolar" aria-label="Outras categorias">
+    {% for c in site.categorias %}<a class="chip-f" href="{{ site.base }}/categoria/{{ c.slug }}/" {% if c.slug == cat.slug %}aria-current="page"{% endif %} style="--cor:{{ c.cor }}">{{ c.nome }}</a>{% endfor %}
+  </div>
+</section>
+<section class="secao secao-cola">
+  {% if artigos %}
+  <p class="resultado">{{ artigos|length }} {{ 'artigo' if artigos|length == 1 else 'artigos' }}</p>
+  <div class="grade">
+    {% for a in artigos %}{% with grande = false %}{% include "partes/cartao.html" %}{% endwith %}{% endfor %}
+  </div>
+  {% else %}
+    {% include "partes/vazio.html" %}
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+# Configurações gerais do Wolfin Insights
+# (Pode editar pelo GitHub. Depois de salvar, o site é publicado de novo sozinho.)
+
+titulo: Wolfin Insights
+slogan: "Entenda sua mente. Domine seu dinheiro."
+descricao: >-
+  Portal de educação financeira, neurociência e comportamento financeiro do Wolfin.
+  Conteúdo claro, com fontes confiáveis, para quem quer organizar o dinheiro e entender as próprias decisões.
+url: https://pauldavilafnc.github.io
+base: /wolfin-blog
+idioma: pt-BR
+fuso: America/Sao_Paulo
+autor_padrao: "Paul D'Ávila"
+app_url: https://pauldavilafnc.github.io/wolfin/
+artigos_por_pagina_inicial: 12
+
+categorias:
+  - slug: financas-pessoais
+    nome: Finanças pessoais
+    descricao: Orçamento, dívidas, reserva de emergência e organização do dia a dia.
+    icone: carteira
+    cor: "#3B82F6"
+  - slug: mente-e-dinheiro
+    nome: Mente e dinheiro
+    descricao: Emoções, hábitos e decisões que mexem com o seu bolso.
+    icone: mente
+    cor: "#6366F1"
+  - slug: neurociencia-e-comportamento
+    nome: Neurociência e comportamento
+    descricao: O que a ciência sabe sobre cérebro, recompensa e escolhas.
+    icone: neuro
+    cor: "#A78BFA"
+  - slug: economia-brasileira
+    nome: Economia brasileira
+    descricao: Juros, inflação, emprego e o que isso muda na sua vida.
+    icone: brasil
+    cor: "#14B8A6"
+  - slug: economia-mundial
+    nome: Economia mundial
+    descricao: Mercados, crises e tendências globais explicadas sem jargão.
+    icone: mundo
+    cor: "#38BDF8"
+  - slug: guias-praticos
+    nome: Guias práticos
+    descricao: Passo a passo para colocar as ideias em ação.
+    icone: guia
+    cor: "#F59E0B"
+
+tipos:
+  ciencia: { nome: "Baseado em evidências científicas", curto: "Evidência científica" }
+  dados: { nome: "Baseado em dados oficiais", curto: "Dados oficiais" }
+  pratica: { nome: "Guia prático", curto: "Guia prático" }
+  opiniao: { nome: "Opinião", curto: "Opinião" }

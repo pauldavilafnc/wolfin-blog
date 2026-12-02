@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}{{ p.titulo }} — {{ site.titulo }}{% endblock %}
+{% block descricao %}{{ p.resumo or site.descricao }}{% endblock %}
+{% block conteudo %}
+<article class="artigo artigo-pagina">
+  <header class="artigo-cab">
+    <nav class="trilha" aria-label="Você está em"><a href="{{ site.base }}/">Início</a><span>/</span><span>{{ p.titulo }}</span></nav>
+    <div class="pagina-topo">
+      <img src="{{ site.base }}/assets/img/mascote-busto.webp" width="120" height="126" alt="Wolfin, o mascote lobo">
+      <div><h1>{{ p.titulo }}</h1>{% if p.resumo %}<p class="artigo-resumo">{{ p.resumo }}</p>{% endif %}</div>
+    </div>
+  </header>
+  <div class="artigo-corpo solo"><div class="prosa">{{ p.corpo|safe }}</div></div>
+</article>
+{% endblock %}
