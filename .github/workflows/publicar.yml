@@ -1,0 +1,131 @@
+# Wolfin Insights — publica o blog no GitHub Pages
+# - a cada alteração no repositório (painel, upload ou edição no GitHub)
+# - de hora em hora, para soltar artigos agendados
+# - se um pacote "wolfin-blog*.zip" for enviado (no repositório ou numa Release
+#   com a tag "pacote"), ele é aplicado antes
+name: Publicar blog
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publicar-blog
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    outputs:
+      publicar: ${{ steps.mudou.outputs.publicar }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Baixar pacote enviado como Release (se houver)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view pacote >/dev/null 2>&1; then
+            gh release download pacote --pattern 'wolfin-blog*.zip' --clobber
+            gh release delete pacote --cleanup-tag --yes
+            ls -la wolfin-blog*.zip
+          else
+            echo "Nenhuma Release 'pacote'."
+          fi
+
+      - name: Aplicar pacote .zip enviado (se houver)
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, shutil, subprocess, sys, zipfile
+          zips = sorted(pathlib.Path('.').glob('wolfin-blog*.zip'))
+          if not zips:
+              print('Nenhum pacote para aplicar.'); sys.exit(0)
+          for z in zips:
+              with zipfile.ZipFile(z) as arq:
+                  nomes = [n for n in arq.namelist() if not n.endswith('/')]
+                  prefixo = ''
+                  tops = {n.split('/')[0] for n in nomes}
+                  if len(tops) == 1 and all('/' in n for n in nomes):
+                      prefixo = tops.pop() + '/'
+                  aplicados = 0
+                  for n in nomes:
+                      rel = n[len(prefixo):]
+                      partes = pathlib.PurePosixPath(rel).parts
+                      if not rel or rel.startswith('/') or '..' in partes:
+                          continue
+                      if partes[0] == '.github':      # o GitHub não deixa robôs mudarem workflows
+                          print('ignorado (workflow):', rel); continue
+                      destino = pathlib.Path(rel)
+                      destino.parent.mkdir(parents=True, exist_ok=True)
+                      with arq.open(n) as o, open(destino, 'wb') as d:
+                          shutil.copyfileobj(o, d)
+                      aplicados += 1
+                  print(f'{z.name}: {aplicados} arquivos aplicados')
+              z.unlink()
+          subprocess.run(['git', 'config', 'user.name', 'github-actions[bot]'], check=True)
+          subprocess.run(['git', 'config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com'], check=True)
+          subprocess.run(['git', 'add', '-A'], check=True)
+          subprocess.run(['git', 'commit', '-m', 'Aplica pacote enviado'], check=True)
+          subprocess.run(['git', 'push'], check=True)
+          PY
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Testar
+        run: python -m unittest discover -s tests -v
+
+      - name: Gerar o site
+        run: python build.py
+
+      - name: Precisa publicar?
+        id: mudou
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "publicar=sim" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          URL="$(python3 -c "import yaml;c=yaml.safe_load(open('site.yml'));print(c['url'].rstrip('/')+c['base'].rstrip('/'))")"
+          AO_VIVO="$(curl -fsSL "$URL/publicacao.json" | python3 -c "import json,sys;print(sorted(json.load(sys.stdin)['publicados']))" || echo erro)"
+          NOVO="$(python3 -c "import json;print(sorted(json.load(open('_site/publicacao.json'))['publicados']))")"
+          if [ "$AO_VIVO" = "$NOVO" ]; then
+            echo "Nenhum artigo agendado venceu agora."; echo "publicar=nao" >> "$GITHUB_OUTPUT"
+          else
+            echo "Há artigo agendado para soltar."; echo "publicar=sim" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/configure-pages@v5
+        if: steps.mudou.outputs.publicar == 'sim'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.mudou.outputs.publicar == 'sim'
+        with:
+          path: _site
+
+  publicar:
+    needs: gerar
+    if: needs.gerar.outputs.publicar == 'sim'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        
