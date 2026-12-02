@@ -48,7 +48,6 @@ collections:
     delete: true
     identifier_field: titulo
     slug: "{{titulo}}"
-    slug_length: 70
     summary: "{{titulo}}"
     sortable_fields: [data, titulo, categoria]
     view_filters:
