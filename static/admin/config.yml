@@ -15,7 +15,8 @@ backend:
 
 site_url: https://pauldavilafnc.github.io/wolfin-blog/
 display_url: https://pauldavilafnc.github.io/wolfin-blog/
-logo_url: https://pauldavilafnc.github.io/wolfin-blog/assets/img/logo-192.png
+logo:
+  src: https://pauldavilafnc.github.io/wolfin-blog/assets/img/logo-192.png
 
 # Imagens enviadas pelo painel: salvas em static/img/uploads e convertidas para WebP (mais leves)
 media_folder: static/img/uploads
@@ -33,6 +34,7 @@ slug:
   encoding: ascii
   clean_accents: true
   sanitize_replacement: "-"
+  maxlength: 70
 
 collections:
   - name: artigos
@@ -115,3 +117,4 @@ collections:
           - { name: titulo, label: "Título", widget: string }
           - { name: resumo, label: "Resumo", widget: text, required: false }
           - { name: body, label: "Texto", widget: markdown }
+          
