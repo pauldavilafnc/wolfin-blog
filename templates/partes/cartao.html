@@ -5,15 +5,15 @@
   <a class="cartao-link" href="{{ a.url }}">
     <div class="cartao-img">
       <img src="{{ imagem(a) }}" alt="{{ a.capa_alt }}" loading="{% if grande %}eager{% else %}lazy{% endif %}" decoding="async" width="1600" height="900">
-      <span class="chip chip-cat">{{ icone(a.categoria.icone) }}{{ a.categoria.nome }}</span>
     </div>
     <div class="cartao-txt">
+      <span class="cartao-cat">{{ a.categoria.nome }}</span>
       <h3>{{ a.titulo }}</h3>
       <p>{{ a.resumo }}</p>
       <div class="meta">
-        <span>{{ icone('calendario') }}<time datetime="{{ a.data.isoformat() }}">{{ a.data_txt }}</time></span>
-        <span>{{ icone('relogio') }}{{ a.leitura }} min</span>
-        <span class="selo selo-{{ a.tipo_slug }}">{{ a.tipo.curto }}</span>
+        <time datetime="{{ a.data.isoformat() }}">{{ a.data_txt }}</time>
+        <span class="sep">·</span><span>{{ a.leitura }} min</span>
+        <span class="sep">·</span><span class="selo selo-{{ a.tipo_slug }}">{{ a.tipo.curto }}</span>
       </div>
     </div>
   </a>
