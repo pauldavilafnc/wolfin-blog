@@ -1,0 +1,17 @@
+{
+  "name": "Wolfin Insights",
+  "short_name": "Insights",
+  "description": "Entenda sua mente. Domine seu dinheiro.",
+  "lang": "pt-BR",
+  "start_url": "/wolfin-blog/",
+  "scope": "/wolfin-blog/",
+  "display": "standalone",
+  "background_color": "#030B22",
+  "theme_color": "#030B22",
+  "icons": [
+    { "src": "assets/img/logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icone-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/img/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
