@@ -336,3 +336,24 @@ h1,h2,h3{line-height:1.18;letter-spacing:-.02em;margin:0}
   .topo,.fundo,.rodape,.indice,.compartilhar,.progresso,.secao{display:none!important}
   body{background:#fff;color:#000}.prosa{color:#000}
 }
+
+/* ---------- modo leve para celulares (evita falhas gráficas ao rolar) ----------
+   Desfoques em tempo real (backdrop-filter) e luzes com filter:blur sobre áreas grandes
+   pesam na GPU de aparelhos modestos e podem "quebrar" a imagem durante a rolagem.
+   No celular usamos fundos translúcidos prontos, sem desfoque calculado. */
+@media (max-width:899px),(pointer:coarse){
+  html{scroll-behavior:auto}
+  .fundo{display:none}
+  body{background:radial-gradient(120% 60% at 90% 0%,#0E2A6B 0%,transparent 60%),radial-gradient(90% 50% at 0% 25%,#0A1F55 0%,transparent 55%),linear-gradient(180deg,var(--bg) 0%,var(--bg2) 60%,var(--bg) 100%)}
+  .topo-in,.gaveta,.filtros,.chip,.flutua{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .topo-in{background:linear-gradient(145deg,rgba(14,30,72,.97),rgba(6,14,38,.96))}
+  .gaveta{background:linear-gradient(145deg,rgba(14,30,72,.98),rgba(6,14,38,.98))}
+  .filtros{background:linear-gradient(145deg,rgba(14,30,72,.97),rgba(6,14,38,.96))}
+  .chip{background:color-mix(in srgb,var(--cor,#3B82F6) 45%,#06122F)}
+  .flutua{background:linear-gradient(145deg,rgba(30,58,138,.92),rgba(8,18,48,.92));animation:none}
+  .cartao::after{display:none}
+  .cat::before{filter:none;opacity:.12;background:radial-gradient(circle,var(--cor) 0%,transparent 70%)}
+  .cat:hover::before{opacity:.2}
+  .vidro,.cartao{box-shadow:var(--brilho),0 10px 24px -16px rgba(0,0,0,.7)}
+  .heroi-mascote{filter:none}
+}

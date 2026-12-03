@@ -117,4 +117,3 @@ collections:
           - { name: titulo, label: "Título", widget: string }
           - { name: resumo, label: "Resumo", widget: text, required: false }
           - { name: body, label: "Texto", widget: markdown }
-          

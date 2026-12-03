@@ -19,6 +19,12 @@ Se alguma tela do GitHub ficar apertada, use "Versão para computador" no menu d
    **Add file → Upload files** → escolha `wolfin-blog.zip` → **Commit changes**.
    Pode enviar o .zip inteiro: a automação vai abrir ele sozinha no próximo passo.
 
+   **Se o upload travar em "Processing your files…"** (comum no celular), envie como Release:
+   na página do repositório, **Releases → Create a new release** → em *Choose a tag* digite
+   `pacote` e toque em *Create new tag* → título `pacote` → anexe o `wolfin-blog.zip` em
+   *Attach binaries* → **Publish release**. A automação baixa o pacote, aplica e apaga essa
+   Release sozinha.
+
 4. **Crie a automação**
    **Add file → Create new file**
    - No nome, digite exatamente: `.github/workflows/publicar.yml`
